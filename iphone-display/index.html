@@ -333,8 +333,8 @@
           </div>
         </div>
         <ul class="table-notes">
-          <li><strong>가격 기준일</strong> — 애플 직영: 2026-10-19 블로그 글 기준 · 큐에이드: 2026-10-29 공시 기준 · 유베이스: 2026-09-11 공시 기준 · 투바: 2026-11-06 조회 기준</li>
-          <li>유베이스 가격표 목록에 아이폰 18 Pro와 18 Pro Max가 없어 두 기종의 유베이스 셀은 '-'로 표기했습니다.</li>
+          <li><strong>가격 기준일</strong> — 애플 직영: 2026-10-19 블로그 글 기준 · 큐에이드: 2026-12-01 공시 기준 · 유베이스: 2026-11-11 공시 기준 · 투바: 2026-11-06 조회 기준</li>
+          <li>유베이스 가격표 목록에는 아이폰 18 Pro와 18 Pro Max가 있으나 금액이 없어 두 기종의 유베이스 셀은 '-'로 표기했습니다.</li>
         </ul>
       </section>
 
@@ -422,7 +422,7 @@
           { label: "애플 직영", price: m.apple, color: "var(--c-apple)", darkText: false },
           { label: "큐에이드", price: m.qaid, color: "var(--c-qaid-symbol)", darkText: true },
           { label: "투바", price: m.tuva, color: "var(--c-tuva)", darkText: false },
-          { label: "유베이스", price: m.ubase, color: "var(--c-ubase)", darkText: false, missing: "목록 없음 (-)" }
+          { label: "유베이스", price: m.ubase, color: "var(--c-ubase)", darkText: false, missing: "가격 미공시 (-)" }
         ];
         var priced = bars.map(function (b) { return b.price; }).filter(function (p) { return p != null; });
         var min = Math.min.apply(null, priced);
