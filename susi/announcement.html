@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko">
   <head>
-    <meta name="robots" content="noindex, nofollow">
+    <meta name="robots" content="noindex, nofollow" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
@@ -124,7 +124,7 @@
       }
       #fireworks-canvas.is-on{opacity:1}
 
-      /* 합격자 발표 색종이 폭죽 */
+      /* 합격자 발표 색종이 폭죽 + 풍선 */
       #confetti-canvas{
         position:fixed;inset:0;z-index:9992;pointer-events:none;
         width:100%;height:100%;
@@ -344,7 +344,7 @@
 
         <article class="uni-card korea">
           <div class="uni-head"><span class="dot korea"></span><h3>고려대학교</h3><button type="button" class="result-badge" id="pass-badge" aria-label="합격 축하 불꽃놀이 보기" title="눌러 보세요">합격</button></div>
-          <div class="phase announce is-announced" id="korea-announce" role="button" tabindex="0" aria-label="합격자 발표 12월 16일, 누르면 색종이 폭죽 보기" title="눌러 보세요">
+          <div class="phase announce is-announced" id="korea-announce" role="button" tabindex="0" aria-label="합격자 발표 12월 16일, 누르면 색종이 폭죽과 풍선 보기" title="눌러 보세요">
             <span class="phase-label">합격자 발표</span>
             <div class="phase-date">12월 16일 <span class="dow">(수)</span></div>
           </div>
@@ -683,11 +683,23 @@
         var ctx = canvas.getContext("2d");
         var W = 0, H = 0;
         var pieces = [];
+        var balloons = [];
         var running = false, lastTime = 0;
         var reduced = window.matchMedia &&
           window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         var colors = ["#a6192e", "#ff5d73", "#ffd34d", "#ffb347",
                       "#2b5cab", "#7aa7e8", "#2fbf71", "#ff9de2", "#ffffff"];
+        // 풍선 색: [밝은 쪽, 본색, 어두운 쪽]
+        var balloonPalettes = [
+          ["#e85d75", "#a6192e", "#7c1020"],
+          ["#ffb3c1", "#ff5d73", "#d63a52"],
+          ["#ffe89a", "#ffd34d", "#e0a81e"],
+          ["#ffc98a", "#ffb347", "#e07f1e"],
+          ["#8fb6ec", "#2b5cab", "#1c3f7a"],
+          ["#a8e6c3", "#2fbf71", "#1e9455"],
+          ["#d3b8ff", "#9b6dd6", "#7346ad"],
+          ["#ffc2e8", "#ff9de2", "#e06bb8"]
+        ];
 
         function rand(a, b) { return a + Math.random() * (b - a); }
 
@@ -726,8 +738,86 @@
           });
         }
 
+        function addBalloons() {
+          var count = reduced ? 6 : (W < 480 ? 13 : 18);
+          for (var i = 0; i < count; i++) {
+            // 화면 폭을 나눠 골고루, 조금씩 흔들어 배치
+            var slot = (i + 0.5) / count;
+            var r = W < 480 ? rand(25, 41) : rand(30, 52);
+            balloons.push({
+              baseX: W * (0.03 + slot * 0.94) + rand(-14, 14),
+              x: 0,
+              y: H + r * 2.6 + rand(0, 60),
+              r: r,
+              vy: reduced ? rand(0.9, 1.5) : rand(1.7, 2.9),
+              palette: balloonPalettes[Math.floor(Math.random() * balloonPalettes.length)],
+              phase: rand(0, Math.PI * 2),
+              swayFreq: rand(0.0009, 0.0017),
+              swayAmp: reduced ? rand(4, 9) : rand(10, 26),
+              delay: i === 0 ? 0 : rand(0, 950)
+            });
+          }
+        }
+
+        function drawBalloon(b, now) {
+          var sway = Math.sin(now * b.swayFreq + b.phase);
+          b.x = b.baseX + sway * b.swayAmp;
+          var tilt = sway * 0.09;
+          var rx = b.r, ry = b.r * 1.18;
+
+          ctx.save();
+          ctx.translate(b.x, b.y);
+          ctx.rotate(tilt);
+
+          // 실: 아래로 물결치며 늘어짐
+          var stringLen = b.r * 1.7;
+          var wave = Math.sin(now * 0.004 + b.phase) * b.r * 0.22;
+          ctx.strokeStyle = "rgba(90,100,120,.65)";
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(0, ry + 5);
+          ctx.bezierCurveTo(wave, ry + stringLen * 0.35,
+                            -wave, ry + stringLen * 0.7,
+                            wave * 0.6, ry + stringLen);
+          ctx.stroke();
+
+          // 매듭
+          ctx.fillStyle = b.palette[2];
+          ctx.beginPath();
+          ctx.moveTo(-5, ry + 7);
+          ctx.lineTo(5, ry + 7);
+          ctx.lineTo(0, ry - 3);
+          ctx.closePath();
+          ctx.fill();
+
+          // 몸통: 빛 받는 쪽이 밝은 그라데이션
+          var grad = ctx.createRadialGradient(
+            -rx * 0.38, -ry * 0.42, rx * 0.12,
+            0, 0, ry * 1.15);
+          grad.addColorStop(0, b.palette[0]);
+          grad.addColorStop(0.55, b.palette[1]);
+          grad.addColorStop(1, b.palette[2]);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // 광택
+          ctx.save();
+          ctx.translate(-rx * 0.38, -ry * 0.45);
+          ctx.rotate(-0.5);
+          ctx.fillStyle = "rgba(255,255,255,.55)";
+          ctx.beginPath();
+          ctx.ellipse(0, 0, rx * 0.2, ry * 0.34, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          ctx.restore();
+        }
+
         function burst(cx, cy) {
           resize();
+          addBalloons();
           var rect = box.getBoundingClientRect();
           var total = reduced ? 36 : (W < 480 ? 110 : 150);
           // 누른 자리에서 크게 한 번, 박스 양쪽에서 보조로 터짐
@@ -749,6 +839,15 @@
           lastTime = now;
           var f = dt / 16.7;
           ctx.clearRect(0, 0, W, H);
+
+          // 풍선 먼저 그려 색종이가 그 앞을 흩날리게
+          for (var k = balloons.length - 1; k >= 0; k--) {
+            var b = balloons[k];
+            if (b.delay > 0) { b.delay -= dt; continue; }
+            b.y -= b.vy * f;
+            if (b.y < -b.r * 3.4) { balloons.splice(k, 1); continue; }
+            drawBalloon(b, now);
+          }
 
           for (var i = pieces.length - 1; i >= 0; i--) {
             var p = pieces[i];
@@ -788,7 +887,7 @@
             ctx.restore();
           }
 
-          if (pieces.length) {
+          if (pieces.length || balloons.length) {
             requestAnimationFrame(step);
           } else {
             running = false;
