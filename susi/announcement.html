@@ -2,8 +2,8 @@
 <html lang="ko">
   <head>
     <meta charset="utf-8" />
-    <meta name="robots" content="noindex, nofollow" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>수시 발표·문서등록 일정</title>
@@ -179,6 +179,34 @@
         .guide-list li{flex-direction:column;gap:2px}
         .guide-list .g-when{flex:none}
       }
+      .guide-year{
+        display:flex;align-items:baseline;gap:8px;
+        margin:16px 0 2px;font-size:16px;font-weight:800;letter-spacing:-.01em;
+      }
+      .guide-year span{color:var(--korea);font-variant-numeric:tabular-nums}
+      .guide-next{margin-top:14px}
+      .guide-next summary{
+        display:flex;align-items:center;gap:10px;min-height:52px;
+        background:var(--surface2);border:1px solid var(--line);border-radius:12px;
+        padding:12px 16px;cursor:pointer;list-style:none;
+        font-size:15px;font-weight:800;
+      }
+      .guide-next summary::-webkit-details-marker{display:none}
+      .guide-next summary:hover{border-color:var(--korea)}
+      .guide-next summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+      .guide-next .next-meta{
+        margin-left:auto;color:var(--muted);font-size:13.5px;font-weight:700;
+        font-variant-numeric:tabular-nums;white-space:nowrap;
+      }
+      .guide-next .chev{
+        flex:0 0 auto;color:var(--korea);font-size:18px;line-height:1;
+        transition:transform .18s ease;
+      }
+      .guide-next[open ] .chev{transform:rotate(180deg)}
+      .guide-next .when-open{display:none}
+      .guide-next[open ] .when-open{display:inline}
+      .guide-next[open ] .when-closed{display:none}
+      .guide-next .guide-list{margin-top:2px}
       .guide-pages{margin-top:20px;border-top:1px solid var(--line);padding-top:18px}
       .guide-pages-head{
         display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-bottom:14px;
@@ -304,7 +332,8 @@
           <span class="dot korea"></span>
           <h2 id="guide-title">고려대 합격자 안내사항 주요 내용</h2>
         </div>
-        <p class="guide-sub">2027학년도 수시모집 신입학 합격자 안내(서울캠퍼스) 기준입니다. 원문 전체는 아래에서 바로 보실 수 있어요.</p>
+        <p class="guide-sub">2027학년도 수시모집 신입학 합격자 안내(서울캠퍼스) 기준입니다. 올해 일정만 먼저 보여드리고, 내년 일정은 아래에 접어뒀어요. 원문 전체는 그 아래에서 바로 보실 수 있어요.</p>
+        <h3 class="guide-year">올해 일정 <span>2026년</span></h3>
         <ul class="guide-list">
           <li>
             <span class="g-when">12월 21일(월) 10:00 ~ 12월 23일(수) 14:00</span>
@@ -318,6 +347,14 @@
             <span class="g-when">12월 30일(수)까지</span>
             <span class="g-what"><strong>입학허가통지서 출력</strong> <span class="dim">— 합격자 발표 시부터 출력할 수 있습니다.</span></span>
           </li>
+        </ul>
+        <details class="guide-next">
+          <summary>
+            <span>내년 일정 <span class="when-closed">보기</span><span class="when-open">접기</span></span>
+            <span class="next-meta">2027년 · 8건</span>
+            <span class="chev" aria-hidden="true">⌄</span>
+          </summary>
+          <ul class="guide-list">
           <li>
             <span class="g-when">2027년 1월 7일(목) 18:00까지</span>
             <span class="g-what"><strong>국가장학금 1차 신청</strong> <span class="dim">— 한국장학재단 홈페이지에서 신청합니다(내국인만 가능).</span></span>
@@ -350,7 +387,8 @@
             <span class="g-when">2027년 3월 2일(화)</span>
             <span class="g-what"><strong>입학식</strong></span>
           </li>
-        </ul>
+          </ul>
+        </details>
 
         <div class="guide-pages">
           <div class="guide-pages-head">
