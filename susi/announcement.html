@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ko">
   <head>
-    <meta name="robots" content="noindex, nofollow" />
     <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
@@ -37,7 +37,7 @@
         line-height:1.55; -webkit-font-smoothing:antialiased;
         padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
       }
-      .wrap{max-width:880px;margin:0 auto;padding:28px 18px 56px}
+      .wrap{max-width:960px;margin:0 auto;padding:28px 18px 56px}
       header{margin-bottom:22px}
       .eyebrow{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--accent);margin:0 0 6px}
       h1{font-size:clamp(26px,5.4vw,38px);line-height:1.2;margin:0 0 8px;letter-spacing:-.02em}
@@ -88,7 +88,7 @@
 
       /* 대학별 — 발표일과 문서등록 기간을 나눠 표시 */
       .unis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
-      @media (max-width:720px){ .unis{grid-template-columns:1fr} }
+      @media (max-width:940px){ .unis{grid-template-columns:1fr} }
       .uni-card{
         background:var(--surface);border:1px solid var(--line);
         border-radius:16px;padding:18px;position:relative;overflow:hidden;
@@ -97,11 +97,12 @@
       .uni-card.snu::before{background:var(--snu)}
       .uni-card.yonsei::before{background:var(--yonsei)}
       .uni-card.korea::before{background:var(--korea)}
-      .uni-head{display:flex;align-items:center;gap:9px;margin:2px 0 14px}
+      .uni-head{display:flex;align-items:center;gap:8px;margin:2px 0 14px}
       .result-badge{
+        flex:0 0 auto;white-space:nowrap;
         margin-left:auto;background:var(--korea);color:#fff;
         font:inherit;font-size:14px;font-weight:800;letter-spacing:.04em;
-        border:0;border-radius:999px;padding:6px 16px;min-height:34px;
+        border:0;border-radius:999px;padding:6px 14px;min-height:34px;
         cursor:pointer;-webkit-tap-highlight-color:transparent;
         box-shadow:0 2px 10px rgba(166,25,46,.35);
         transition:transform .12s ease,filter .12s ease;
@@ -138,7 +139,17 @@
       .phase.announce.is-announced:active{transform:scale(.98)}
       .phase.announce.is-announced:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       .uni-head .dot{margin-top:0}
-      .uni-card h3{margin:0;font-size:20px;letter-spacing:-.01em}
+      .uni-card h3{margin:0;font-size:20px;letter-spacing:-.01em;white-space:nowrap;flex:0 1 auto;min-width:max-content}
+      @media (max-width:380px){
+        .uni-card{padding:16px 14px}
+        .uni-head{gap:7px}
+        .uni-card h3{font-size:18px}
+        .result-badge{padding:6px 12px;font-size:13px}
+      }
+      .uni-card h3 .dept{
+        font-size:.5em;font-weight:700;color:var(--muted);
+        margin-left:.4em;letter-spacing:0;white-space:nowrap;
+      }
       .phase{border-radius:12px;padding:13px 14px}
       .phase.announce{border:1px solid transparent}
       .uni-card.snu .phase.announce{background:var(--snu-soft)}
@@ -313,7 +324,7 @@
 
       <div class="unis">
         <article class="uni-card snu">
-          <div class="uni-head"><span class="dot snu"></span><h3>서울대학교</h3><button type="button" class="result-badge" aria-label="합격 축하 불꽃놀이 보기" title="눌러 보세요">합격</button></div>
+          <div class="uni-head"><span class="dot snu"></span><h3>서울대학교<span class="dept">기계공학과</span></h3><button type="button" class="result-badge" aria-label="합격 축하 불꽃놀이 보기" title="눌러 보세요">합격</button></div>
           <div class="phase announce is-announced" id="snu-announce" role="button" tabindex="0" aria-label="합격자 발표 12월 17일, 누르면 색종이 폭죽과 풍선 보기" title="눌러 보세요">
             <span class="phase-label">합격자 발표</span>
             <div class="phase-date">12월 17일 <span class="dow">(목)</span></div>
@@ -347,7 +358,7 @@
         </article>
 
         <article class="uni-card korea">
-          <div class="uni-head"><span class="dot korea"></span><h3>고려대학교</h3><button type="button" class="result-badge" aria-label="합격 축하 불꽃놀이 보기" title="눌러 보세요">합격</button></div>
+          <div class="uni-head"><span class="dot korea"></span><h3>고려대학교<span class="dept">반도체공학과</span></h3><button type="button" class="result-badge" aria-label="합격 축하 불꽃놀이 보기" title="눌러 보세요">합격</button></div>
           <div class="phase announce is-announced" id="korea-announce" role="button" tabindex="0" aria-label="합격자 발표 12월 16일, 누르면 색종이 폭죽과 풍선 보기" title="눌러 보세요">
             <span class="phase-label">합격자 발표</span>
             <div class="phase-date">12월 16일 <span class="dow">(수)</span></div>
