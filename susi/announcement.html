@@ -183,6 +183,7 @@
       }
       .home-link + .home-link{margin-top:0}
       .home-link:hover{text-decoration:underline}
+      .uni-card.snu .home-link{color:var(--snu)}
       .uni-card.korea .home-link{color:var(--korea)}
 
       /* 고려대 합격자 안내사항 */
@@ -191,6 +192,9 @@
         border-radius:16px;padding:20px;margin-top:26px;position:relative;overflow:hidden;
       }
       .guide::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--korea)}
+      .guide.snu::before{background:var(--snu)}
+      .guide.snu .guide-year span{color:var(--snu)}
+      .guide.snu .pdf-open{color:var(--snu)}
       .guide-head{
         display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:6px;
       }
@@ -321,6 +325,7 @@
             <div class="range-row"><span class="tag">마감</span><span class="when">12월 23일 <span class="dow">(수)</span></span><span class="clock">16:00</span></div>
           </div>
           <p class="note">예정(12월 18일 18:00 이후)보다 먼저 발표됐습니다. 기간 안에 등록하지 않으면 등록 포기로 간주됩니다. 세 대학 중 등록 시작이 가장 빠르고 마감은 가장 늦습니다.</p>
+          <a class="home-link" href="https://admission.snu.ac.kr/undergraduate/notice?md=v&amp;bbsidx=180884" target="_blank" rel="noopener">서울대 합격자 발표 공지 <span aria-hidden="true">↗</span></a>
           <a class="home-link" href="https://admission.snu.ac.kr" target="_blank" rel="noopener">서울대 입학본부 홈페이지 <span aria-hidden="true">↗</span></a>
         </article>
 
@@ -358,6 +363,33 @@
           <a class="home-link" href="https://oku.korea.ac.kr/oku/index.do" target="_blank" rel="noopener">고려대 입학처 홈페이지 <span aria-hidden="true">↗</span></a>
         </article>
       </div>
+
+      <section class="guide snu" aria-labelledby="snu-guide-title">
+        <div class="guide-head">
+          <span class="dot snu"></span>
+          <h2 id="snu-guide-title">서울대 합격자 안내 주요 내용</h2>
+          <a class="pdf-open" href="https://admission.snu.ac.kr/undergraduate/notice?md=v&amp;bbsidx=180884" target="_blank" rel="noopener">공지 원문 열기 <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="guide-sub">2027학년도 수시모집 합격자 발표 및 온라인 문서등록 공지(2026년 12월 17일) 기준입니다. 서울대는 별도 안내사항 PDF 첨부가 없어 공지 핵심 내용을 정리했어요.</p>
+        <ul class="guide-list">
+          <li>
+            <span class="g-when">12월 21일(월) 09:00 ~ 12월 23일(수) 16:00</span>
+            <span class="g-what"><strong>온라인 문서등록</strong> <span class="dim">— 예치금은 없으며, 기간 안에 등록하지 않으면 입학 포기로 간주됩니다.</span></span>
+          </li>
+          <li>
+            <span class="g-when">12월 21일(월) 09:00 이후</span>
+            <span class="g-what"><strong>문서등록 버튼 활성화</strong> <span class="dim">— 합격증 출력 버튼 우측에 나타나며, 처음 누르면 개인신상 정보를 먼저 등록한 뒤 문서등록을 진행할 수 있습니다.</span></span>
+          </li>
+          <li>
+            <span class="g-when">합격자 발표 후</span>
+            <span class="g-what"><strong>합격증 출력·보관</strong> <span class="dim">— 합격증은 별도로 배부하지 않으니 직접 출력해 보관하세요.</span></span>
+          </li>
+          <li>
+            <span class="g-when">2027년 2월 예정</span>
+            <span class="g-what"><strong>등록금 납부</strong> <span class="dim">— 문서등록과 등록금 납부를 모두 완료해야 합니다.</span></span>
+          </li>
+        </ul>
+      </section>
 
       <section class="guide" aria-labelledby="guide-title">
         <div class="guide-head">
