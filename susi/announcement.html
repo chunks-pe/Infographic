@@ -111,6 +111,10 @@
         background:var(--snu);
         box-shadow:0 2px 10px rgba(43,92,171,.35);
       }
+      .uni-card.yonsei .result-badge{
+        background:var(--yonsei);
+        box-shadow:0 2px 10px rgba(29,78,137,.35);
+      }
       .result-badge:hover{filter:brightness(1.12)}
       .result-badge:active{transform:scale(.93)}
       .result-badge:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -134,8 +138,10 @@
         transition:transform .12s ease,box-shadow .12s ease;
       }
       .uni-card.snu .phase.announce.is-announced{border-color:var(--snu)}
+      .uni-card.yonsei .phase.announce.is-announced{border-color:var(--yonsei)}
       .phase.announce.is-announced:hover{box-shadow:0 4px 16px rgba(166,25,46,.22)}
       .uni-card.snu .phase.announce.is-announced:hover{box-shadow:0 4px 16px rgba(43,92,171,.22)}
+      .uni-card.yonsei .phase.announce.is-announced:hover{box-shadow:0 4px 16px rgba(29,78,137,.22)}
       .phase.announce.is-announced:active{transform:scale(.98)}
       .phase.announce.is-announced:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       .uni-head .dot{margin-top:0}
@@ -282,7 +288,7 @@
       <header>
         <p class="eyebrow">2027학년도 수시모집</p>
         <h1>서울대 · 연세대 · 고려대<br />발표와 문서등록 일정</h1>
-        <p class="sub">고려대는 <strong>12월 16일(수)</strong>, 서울대는 <strong>12월 17일(목)</strong>에 먼저 발표됐고, 연세대는 <strong>12월 18일(금)</strong> 발표 예정입니다. 문서등록은 <strong>12월 21일(월)부터 23일(수)</strong>까지입니다.</p>
+        <p class="sub">고려대는 <strong>12월 16일(수)</strong>, 서울대는 <strong>12월 17일(목)</strong>, 연세대는 <strong>12월 18일(금)</strong>에 발표됐습니다. 문서등록은 <strong>12월 21일(월)부터 23일(수)</strong>까지입니다.</p>
       </header>
 
       <section class="next" aria-live="polite">
@@ -317,11 +323,10 @@
         </article>
 
         <article class="uni-card yonsei">
-          <div class="uni-head"><span class="dot yonsei"></span><h3>연세대학교</h3></div>
-          <div class="phase announce" data-at="2026-12-18T18:00:00+09:00">
+          <div class="uni-head"><span class="dot yonsei"></span><h3>연세대학교<span class="dept">약학과</span></h3><button type="button" class="result-badge" aria-label="합격 축하 불꽃놀이 보기" title="눌러 보세요">합격</button></div>
+          <div class="phase announce is-announced" id="yonsei-announce" role="button" tabindex="0" aria-label="합격자 발표 12월 18일, 누르면 색종이 폭죽과 풍선 보기" title="눌러 보세요">
             <span class="phase-label">합격자 발표</span>
             <div class="phase-date">12월 18일 <span class="dow">(금)</span></div>
-            <div class="phase-time">18:00</div>
           </div>
           <div class="phase-gap" aria-hidden="true">주말을 지나</div>
           <div class="phase register" data-at="2026-12-23T14:00:00+09:00">
@@ -329,7 +334,7 @@
             <div class="range-row"><span class="tag">시작</span><span class="when">12월 21일 <span class="dow">(월)</span></span><span class="clock">10:00</span></div>
             <div class="range-row"><span class="tag">마감</span><span class="when">12월 23일 <span class="dow">(수)</span></span><span class="clock">14:00</span></div>
           </div>
-          <p class="note">문서등록 시 원서접수 때 입력한 본인 핸드폰으로 인증해야 합니다.</p>
+          <p class="note">예정(12월 18일 18:00)보다 먼저 발표가 확인됐습니다. 문서등록 시 원서접수 때 입력한 본인 핸드폰으로 인증해야 합니다.</p>
           <a class="home-link" href="https://admission.yonsei.ac.kr/seoul/" target="_blank" rel="noopener">연세대 입학처 홈페이지 <span aria-hidden="true">↗</span></a>
         </article>
 
@@ -445,7 +450,7 @@
 
       <section class="alert">
         <p><strong>문서등록은 예치금 납부가 아닙니다.</strong> 온라인으로 등록 의사를 확정하는 절차이며, <strong>1개 대학에만</strong> 등록할 수 있습니다.</p>
-        <p>남은 일정은 학내외 사정에 따라 변경될 수 있습니다. <strong>발표 당일 연세대 입학처 공지를 다시 확인</strong>해 주세요.</p>
+        <p>남은 일정은 학내외 사정에 따라 변경될 수 있습니다. <strong>문서등록 전에 각 대학 입학처 공지를 다시 확인</strong>해 주세요.</p>
       </section>
 
       <footer>
@@ -460,7 +465,6 @@
     <script>
       (function () {
         var events = [
-          { at: "2026-12-18T18:00:00+09:00", what: "연세대 합격자 발표", when: "12월 18일(금) 18:00" },
           { at: "2026-12-21T09:00:00+09:00", what: "서울대 문서등록 시작", when: "12월 21일(월) 09:00" },
           { at: "2026-12-21T10:00:00+09:00", what: "연세대 · 고려대 문서등록 시작", when: "12월 21일(월) 10:00" },
           { at: "2026-12-23T14:00:00+09:00", what: "연세대 · 고려대 문서등록 마감", when: "12월 23일(수) 14:00" },
