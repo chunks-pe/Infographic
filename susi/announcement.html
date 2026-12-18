@@ -58,6 +58,25 @@
         border:1px solid rgba(255,255,255,.35);border-radius:999px;
         padding:6px 14px;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;
       }
+      .reg-chart{margin-top:20px}
+      .reg-chart-title{font-size:13px;font-weight:700;opacity:.75;letter-spacing:.05em;margin:0 0 10px}
+      .reg-axis{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:6px}
+      .reg-axis span{text-align:center;font-size:12.5px;font-weight:700;opacity:.8;font-variant-numeric:tabular-nums}
+      .reg-row{margin-top:12px}
+      .reg-row-head{display:flex;align-items:baseline;gap:8px;margin-bottom:5px}
+      .reg-name{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:14.5px;white-space:nowrap}
+      .reg-period{margin-left:auto;font-size:13px;opacity:.85;font-variant-numeric:tabular-nums;white-space:nowrap}
+      .reg-track{
+        position:relative;height:14px;border-radius:999px;overflow:hidden;
+        background:
+          linear-gradient(to right,rgba(255,255,255,.28) 1px,transparent 1px) 33.333% 0/1px 100% no-repeat,
+          linear-gradient(to right,rgba(255,255,255,.28) 1px,transparent 1px) 66.666% 0/1px 100% no-repeat,
+          rgba(255,255,255,.13);
+      }
+      .reg-bar{position:absolute;top:0;bottom:0;border-radius:999px}
+      .reg-bar.snu{background:#8db4ec}
+      .reg-bar.yonsei{background:#4f83cc}
+      .reg-bar.korea{background:#e87a8a}
 
       /* 입학처 바로가기 */
       .quick-links{display:flex;flex-wrap:wrap;gap:10px;margin:-10px 0 26px}
@@ -301,12 +320,28 @@
         <p class="what" id="next-what">일정을 확인하고 있어요</p>
         <p class="when" id="next-when"></p>
         <span class="count" id="next-count" hidden></span>
+        <div class="reg-chart" aria-label="대학별 문서등록 기간 막대 그래프. 서울대 12월 21일 09시부터 23일 16시까지, 연세대와 고려대는 12월 21일 10시부터 23일 14시까지">
+          <p class="reg-chart-title">대학별 문서등록 기간</p>
+          <div class="reg-axis" aria-hidden="true"><span>21일(월)</span><span>22일(화)</span><span>23일(수)</span></div>
+          <div class="reg-row">
+            <div class="reg-row-head"><span class="reg-name"><span class="dot snu"></span>서울대</span><span class="reg-period">21일 09:00 ~ 23일 16:00</span></div>
+            <div class="reg-track"><span class="reg-bar snu" style="left:12.5%;width:76.39%"></span></div>
+          </div>
+          <div class="reg-row">
+            <div class="reg-row-head"><span class="reg-name"><span class="dot yonsei"></span>연세대</span><span class="reg-period">21일 10:00 ~ 23일 14:00</span></div>
+            <div class="reg-track"><span class="reg-bar yonsei" style="left:13.89%;width:72.22%"></span></div>
+          </div>
+          <div class="reg-row">
+            <div class="reg-row-head"><span class="reg-name"><span class="dot korea"></span>고려대</span><span class="reg-period">21일 10:00 ~ 23일 14:00</span></div>
+            <div class="reg-track"><span class="reg-bar korea" style="left:13.89%;width:72.22%"></span></div>
+          </div>
+        </div>
       </section>
 
-      <nav class="quick-links" aria-label="대학 입학처 홈페이지 바로가기">
-        <a href="https://admission.snu.ac.kr" target="_blank" rel="noopener"><span class="dot snu"></span>서울대 입학본부<span class="arrow" aria-hidden="true">↗</span></a>
-        <a href="https://admission.yonsei.ac.kr/seoul/" target="_blank" rel="noopener"><span class="dot yonsei"></span>연세대 입학처<span class="arrow" aria-hidden="true">↗</span></a>
-        <a href="https://oku.korea.ac.kr/oku/index.do" target="_blank" rel="noopener"><span class="dot korea"></span>고려대 입학처<span class="arrow" aria-hidden="true">↗</span></a>
+      <nav class="quick-links" aria-label="대학 홈페이지 바로가기">
+        <a href="https://www.snu.ac.kr" target="_blank" rel="noopener"><span class="dot snu"></span>서울대학교<span class="arrow" aria-hidden="true">↗</span></a>
+        <a href="https://www.yonsei.ac.kr" target="_blank" rel="noopener"><span class="dot yonsei"></span>연세대학교<span class="arrow" aria-hidden="true">↗</span></a>
+        <a href="https://www.korea.ac.kr" target="_blank" rel="noopener"><span class="dot korea"></span>고려대학교<span class="arrow" aria-hidden="true">↗</span></a>
       </nav>
 
       <div class="unis">
