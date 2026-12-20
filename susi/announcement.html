@@ -53,11 +53,110 @@
       .next .label{font-size:13px;font-weight:700;opacity:.75;letter-spacing:.05em;margin:0 0 6px}
       .next .what{font-size:clamp(20px,4.6vw,27px);font-weight:800;line-height:1.3;margin:0 0 4px;letter-spacing:-.01em}
       .next .when{margin:0;opacity:.85;font-size:15px}
+      .count-row{display:flex;align-items:center;gap:8px;margin-top:14px}
       .next .count{
-        display:inline-block;margin-top:14px;background:rgba(255,255,255,.16);
+        display:inline-block;background:rgba(255,255,255,.16);
         border:1px solid rgba(255,255,255,.35);border-radius:999px;
         padding:6px 14px;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;
+        white-space:nowrap;
       }
+      .next .count[hidden] + .minime{display:none}
+
+      /* 남은 시간 옆 미니미: 걷기 → 만세 → 점프 반복 (6초) */
+      .minime{flex:0 0 auto;width:52px;height:55px;pointer-events:none}
+      .minime svg{display:block;width:100%;height:100%;overflow:visible}
+      .minime .mm-body,.minime .mm-arm-l,.minime .mm-arm-r,
+      .minime .mm-leg-l,.minime .mm-leg-r,.minime .mm-shadow{
+        transform-box:view-box;
+        animation-duration:6s;animation-timing-function:ease-in-out;
+        animation-iteration-count:infinite;
+      }
+      .minime .mm-body{transform-origin:32px 58px;animation-name:mm-body}
+      .minime .mm-arm-l{transform-origin:24px 36px;animation-name:mm-arm-l}
+      .minime .mm-arm-r{transform-origin:40px 36px;animation-name:mm-arm-r}
+      .minime .mm-leg-l{transform-origin:28px 47px;animation-name:mm-leg-l}
+      .minime .mm-leg-r{transform-origin:36px 47px;animation-name:mm-leg-r}
+      .minime .mm-shadow{transform-origin:32px 61px;animation-name:mm-shadow}
+      .minime .mm-spark{
+        opacity:0;transform-box:fill-box;transform-origin:center;
+        animation:mm-spark 6s ease-in-out infinite;
+      }
+      @media (max-width:480px){ .minime{width:44px;height:47px} }
+
+      /* 0~36% 걷기 · 44~56% 만세 · 62% 웅크리기 · 70% 점프 · 80% 착지 · 이후 다시 걷기 */
+      @keyframes mm-body{
+        0%{transform:translate(-4px,0) rotate(-2deg)}
+        9%{transform:translate(-2px,-2px) rotate(2deg)}
+        18%{transform:translate(0,0) rotate(-2deg)}
+        27%{transform:translate(2px,-2px) rotate(2deg)}
+        36%{transform:translate(4px,0) rotate(0deg)}
+        44%{transform:translate(0,-2px) scaleY(1.03)}
+        56%{transform:translate(0,-2px) scaleY(1.03)}
+        62%{transform:translate(0,3px) scale(1.04,.9)}
+        70%{transform:translate(0,-13px) scale(.98,1.04) rotate(-3deg)}
+        76%{transform:translate(0,-4px) rotate(0deg)}
+        80%{transform:translate(0,2.5px) scale(1.05,.9)}
+        86%{transform:translate(0,0) scale(1,1)}
+        93%{transform:translate(-2px,-2px) rotate(2deg)}
+        100%{transform:translate(-4px,0) rotate(-2deg)}
+      }
+      @keyframes mm-arm-l{
+        0%{transform:rotate(22deg)} 9%{transform:rotate(-22deg)}
+        18%{transform:rotate(22deg)} 27%{transform:rotate(-22deg)}
+        36%{transform:rotate(10deg)}
+        44%{transform:rotate(118deg)} 56%{transform:rotate(118deg)}
+        62%{transform:rotate(55deg)}
+        70%{transform:rotate(125deg)} 76%{transform:rotate(110deg)}
+        80%{transform:rotate(35deg)} 86%{transform:rotate(0deg)}
+        93%{transform:rotate(-22deg)} 100%{transform:rotate(22deg)}
+      }
+      @keyframes mm-arm-r{
+        0%{transform:rotate(-22deg)} 9%{transform:rotate(22deg)}
+        18%{transform:rotate(-22deg)} 27%{transform:rotate(22deg)}
+        36%{transform:rotate(-10deg)}
+        44%{transform:rotate(-118deg)} 56%{transform:rotate(-118deg)}
+        62%{transform:rotate(-55deg)}
+        70%{transform:rotate(-125deg)} 76%{transform:rotate(-110deg)}
+        80%{transform:rotate(-35deg)} 86%{transform:rotate(0deg)}
+        93%{transform:rotate(22deg)} 100%{transform:rotate(-22deg)}
+      }
+      @keyframes mm-leg-l{
+        0%{transform:rotate(-26deg)} 9%{transform:rotate(26deg)}
+        18%{transform:rotate(-26deg)} 27%{transform:rotate(26deg)}
+        36%{transform:rotate(8deg)}
+        44%{transform:rotate(7deg)} 56%{transform:rotate(7deg)}
+        62%{transform:rotate(14deg)}
+        70%{transform:rotate(24deg)} 76%{transform:rotate(12deg)}
+        80%{transform:rotate(16deg)} 86%{transform:rotate(0deg)}
+        93%{transform:rotate(26deg)} 100%{transform:rotate(-26deg)}
+      }
+      @keyframes mm-leg-r{
+        0%{transform:rotate(26deg)} 9%{transform:rotate(-26deg)}
+        18%{transform:rotate(26deg)} 27%{transform:rotate(-26deg)}
+        36%{transform:rotate(-8deg)}
+        44%{transform:rotate(-7deg)} 56%{transform:rotate(-7deg)}
+        62%{transform:rotate(-14deg)}
+        70%{transform:rotate(-24deg)} 76%{transform:rotate(-12deg)}
+        80%{transform:rotate(-16deg)} 86%{transform:rotate(0deg)}
+        93%{transform:rotate(-26deg)} 100%{transform:rotate(26deg)}
+      }
+      @keyframes mm-shadow{
+        0%,36%{transform:scaleX(1);opacity:.28}
+        44%,56%{transform:scaleX(.95);opacity:.26}
+        62%{transform:scaleX(1.08);opacity:.32}
+        70%{transform:scaleX(.55);opacity:.14}
+        76%{transform:scaleX(.75);opacity:.2}
+        80%{transform:scaleX(1.1);opacity:.32}
+        86%,100%{transform:scaleX(1);opacity:.28}
+      }
+      @keyframes mm-spark{
+        0%,40%{opacity:0;transform:scale(.5) rotate(0deg)}
+        48%,56%{opacity:1;transform:scale(1) rotate(20deg)}
+        62%{opacity:0;transform:scale(.5) rotate(0deg)}
+        70%{opacity:1;transform:scale(1.1) rotate(-15deg)}
+        82%,100%{opacity:0;transform:scale(.5) rotate(0deg)}
+      }
+
       /* 대학별 문서등록 기간 막대 그래프 (21일 → 23일) */
       .next-chart{margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.22)}
       .chart-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -354,7 +453,43 @@
         <p class="label">다음 일정</p>
         <p class="what" id="next-what">일정을 확인하고 있어요</p>
         <p class="when" id="next-when"></p>
-        <span class="count" id="next-count" hidden></span>
+        <div class="count-row">
+          <span class="count" id="next-count" hidden></span>
+          <span class="minime" aria-hidden="true">
+            <svg viewBox="0 0 64 68" focusable="false">
+              <ellipse class="mm-shadow" cx="32" cy="61" rx="14" ry="3" fill="#000" opacity=".28"/>
+              <path class="mm-spark" d="M10 8l1.6 4.4L16 14l-4.4 1.6L10 20l-1.6-4.4L4 14l4.4-1.6z" fill="#ffd34d"/>
+              <path class="mm-spark" d="M54 6l1.3 3.7L59 11l-3.7 1.3L54 16l-1.3-3.7L49 11l3.7-1.3z" fill="#ff9de2"/>
+              <g class="mm-body">
+                <g class="mm-leg-l">
+                  <line x1="28" y1="47" x2="27" y2="57" stroke="#8fb6ec" stroke-width="6" stroke-linecap="round"/>
+                  <ellipse cx="26.5" cy="58.5" rx="4.5" ry="2.8" fill="#ff5d73"/>
+                </g>
+                <g class="mm-leg-r">
+                  <line x1="36" y1="47" x2="37" y2="57" stroke="#8fb6ec" stroke-width="6" stroke-linecap="round"/>
+                  <ellipse cx="37.5" cy="58.5" rx="4.5" ry="2.8" fill="#ff5d73"/>
+                </g>
+                <g class="mm-arm-l">
+                  <line x1="24" y1="36" x2="17.5" y2="46" stroke="#ffb347" stroke-width="5.5" stroke-linecap="round"/>
+                  <circle cx="17.5" cy="46" r="3" fill="#ffd9b3"/>
+                </g>
+                <g class="mm-arm-r">
+                  <line x1="40" y1="36" x2="46.5" y2="46" stroke="#ffb347" stroke-width="5.5" stroke-linecap="round"/>
+                  <circle cx="46.5" cy="46" r="3" fill="#ffd9b3"/>
+                </g>
+                <rect x="22.5" y="33" width="19" height="15" rx="7" fill="#ffd34d"/>
+                <path d="M32 44.6c-2.6-2-4-3.4-4-5 0-1.1.9-2 2-2 .8 0 1.6.5 2 1.2.4-.7 1.2-1.2 2-1.2 1.1 0 2 .9 2 2 0 1.6-1.4 3-4 5z" fill="#ff5d73"/>
+                <circle cx="32" cy="24" r="9.5" fill="#ffd9b3"/>
+                <path d="M22.8 22.5Q23 14.2 32 14.4Q41 14.2 41.2 22.5Q36.5 17.6 32 18.6Q27.5 17.6 22.8 22.5z" fill="#3a2a20"/>
+                <circle cx="28.6" cy="24.4" r="1.15" fill="#26303d"/>
+                <circle cx="35.4" cy="24.4" r="1.15" fill="#26303d"/>
+                <path d="M29.2 27.6Q32 30 34.8 27.6" fill="none" stroke="#26303d" stroke-width="1.4" stroke-linecap="round"/>
+                <circle cx="26" cy="27.2" r="1.7" fill="#ffb3c1" opacity=".8"/>
+                <circle cx="38" cy="27.2" r="1.7" fill="#ffb3c1" opacity=".8"/>
+              </g>
+            </svg>
+          </span>
+        </div>
         <div class="next-chart" id="next-chart">
           <div class="chart-head">
             <h2 class="chart-title">대학별 문서등록 기간</h2>
