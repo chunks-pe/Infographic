@@ -541,6 +541,23 @@
               <span>2/10</span><span>2/11</span><span>2/12</span>
             </div>
           </div>
+
+          <!-- 입학식: 2027-02-24 00:00 ~ 2027-02-27 00:00 축, 2월 25일 하루 (시각 미정) -->
+          <div class="bar-chart days-3">
+            <div class="schedule-item" data-from="2027-02-25T00:00:00+09:00" data-until="2027-02-26T00:00:00+09:00">
+              <div class="bar-head">
+                <strong>입학식</strong>
+                <span class="bar-times">2027년 2월 25일(목)</span>
+                <span class="schedule-state" hidden></span>
+              </div>
+              <div class="bar-track" aria-hidden="true">
+                <span class="bar" style="left:33.33%;width:33.33%">2월 25일</span>
+              </div>
+            </div>
+            <div class="bar-axis" aria-hidden="true">
+              <span>2/24</span><span>2/25</span><span>2/26</span>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -755,7 +772,8 @@
           { at: "2026-12-28T14:00:00+09:00", what: "서울대 2차 충원 발표", when: "12월 28일(월) 14:00" },
           { at: "2026-12-29T16:00:00+09:00", what: "서울대 2차 충원 등록 마감", when: "12월 29일(화) 16:00까지" },
           { at: "2027-02-10T09:00:00+09:00", what: "서울대 등록금 납부 시작", when: "2027년 2월 10일(수) 09:00" },
-          { at: "2027-02-12T16:00:00+09:00", what: "서울대 등록금 납부 마감", when: "2027년 2월 12일(금) 16:00까지" }
+          { at: "2027-02-12T16:00:00+09:00", what: "서울대 등록금 납부 마감", when: "2027년 2월 12일(금) 16:00까지" },
+          { at: "2027-02-25T00:00:00+09:00", until: "2027-02-26T00:00:00+09:00", what: "서울대 입학식", when: "2027년 2월 25일(목)" }
         ];
         var whatEl = document.getElementById("next-what");
         var whenEl = document.getElementById("next-when");
@@ -767,12 +785,19 @@
           var now = Date.now();
           var next = null;
           for (var i = 0; i < events.length; i++) {
-            if (new Date(events[i].at).getTime() > now) { next = events[i]; break; }
+            var endAt = new Date(events[i].until || events[i].at).getTime();
+            if (endAt > now) { next = events[i]; break; }
           }
           if (!next) {
             whatEl.textContent = "서울대 일정이 모두 종료됐습니다";
-            whenEl.textContent = "마지막 일정은 2027년 2월 12일(금) 16:00 등록금 납부 마감이었습니다.";
+            whenEl.textContent = "마지막 일정은 2027년 2월 25일(목) 입학식이었습니다.";
             countEl.hidden = true;
+          } else if (next.until && new Date(next.at).getTime() <= now) {
+            // 입학식 당일: 시각이 정해지지 않아 카운트다운 대신 '오늘'로 표시
+            whatEl.textContent = next.what;
+            whenEl.textContent = next.when;
+            countEl.textContent = "오늘";
+            countEl.hidden = false;
           } else {
             whatEl.textContent = next.what;
             whenEl.textContent = next.when;
