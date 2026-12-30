@@ -71,7 +71,7 @@
         line-height:1.55; -webkit-font-smoothing:antialiased;
         padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
       }
-      .wrap{max-width:960px;margin:0 auto;padding:28px 18px 56px}
+      .wrap{max-width:612px;margin:0 auto;padding:28px 18px 56px}
       p{text-align:justify;word-break:break-all}
       header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
       .eyebrow{width:100%;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--accent);margin:0;text-align:left}
@@ -130,7 +130,7 @@
       .next-ongoing strong{color:var(--ink);font-weight:800}
       .next-ongoing .left{font-weight:800;color:var(--accent);white-space:nowrap}
       .minime-stage{flex:1 1 0;min-width:0;position:relative}
-      @media (max-width:480px){
+      @media (max-width:900px){
         .cal-card{padding:20px 16px}
         /* 모바일: 미니미를 오른쪽 좁은 칸 대신 '남음' 알약 옆 빈 공간에서 걷게 한다.
            next-main을 풀어(display:contents) 자식들을 cal-top의 flex 항목으로 만들고,
@@ -483,7 +483,7 @@
       .quick-links .dot{flex:0 0 11px;width:11px;height:11px;border-radius:50%;background:var(--snu)}
       .quick-links .arrow{color:var(--muted);font-weight:700}
       /* 하단 합격 카드 (서울대·연세대·고려대) */
-      .accept-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+      .accept-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:22px}
       @media (max-width:820px){ .accept-grid{grid-template-columns:1fr} }
       .accept-card{
         --uni:#2b5cab;--uni-tint:#e8eff9;
